@@ -448,4 +448,7 @@ The workshop can be extended through the following activities:
 - PicoRV32 processor documentation.
 - Icarus Verilog documentation.
 
-## Author : Renjarla Nithin
+## Author 
+Renjarla Nithin
+ECE
+Anurag University
