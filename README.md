@@ -63,6 +63,8 @@ The hardware implementation follows these stages:
 - RTL: Describes the hardware behavior using Verilog.
 - Synthesis: Converts RTL into a gate-level netlist.
 - Physical Design: Converts the netlist into a physical chip layout.
+  <img width="800" alt="03_isa_rtl_netlist_Layout" src="https://github.com/user-attachments/assets/7dc54151-3c38-431f-b869-d41f07f97fd3" />
+
 
 ### 4.3 RISC-V Instruction Extensions
 
@@ -70,6 +72,11 @@ The hardware implementation follows these stages:
 - RV64M: Supports multiplication and division operations.
 - RV64F: Supports single-precision floating-point operations.
 - RV64D: Supports double-precision floating-point operations.
+<img width="800" alt="04_rv64i_pseudo_Instructions" src="https://github.com/user-attachments/assets/c30ab778-d40b-430f-b50a-491319bdc645" />
+
+<img width="750" alt="05_rv64m_Extension" src="https://github.com/user-attachments/assets/d7855c2a-a7f8-4240-b681-28130727ae38" />
+
+
 
 ### 4.4 Application Binary Interface (ABI)
 
@@ -81,6 +88,8 @@ It specifies:
 - Stack pointer usage.
 - Register preservation rules.
 - Function calling conventions.
+  <img width="800" alt="07_abi_registers" src="https://github.com/user-attachments/assets/c6f5e31a-45a2-4f7e-8298-682f09e70021" />
+
 
 Important RISC-V registers:
 
@@ -94,6 +103,9 @@ Important RISC-V registers:
 | x10-x17 | a0-a7 | Arguments and return values |
 | x18-x27 | s2-s11 | Saved registers |
 | x28-x31 | t3-t6 | Temporary registers |
+
+<img width="800" alt="08_stackpointer_memory_allocation" src="https://github.com/user-attachments/assets/ac938ed2-cade-44af-849e-1b38b512771e" />
+
 
 ### 4.5 Signed and Unsigned Number Representation
 
@@ -129,6 +141,8 @@ This experiment demonstrates how data types determine the range of values that c
 gcc sum1ton.c
 ./a.out
 ```
+<img width="800" alt="01_sum1ton" src="https://github.com/user-attachments/assets/1a6a9567-66db-4d16-ba68-c0caeb8514b9" />
+
 
 **Result:**
 
@@ -148,11 +162,15 @@ riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 
 spike pk sum1ton.o
 ```
+<img width="800" alt="10_riscv_gcc_O1_Ofast_Spike" src="https://github.com/user-attachments/assets/a08e4f49-5d21-4e68-b465-92914a9d2ba3" />
+
 
 **Disassembly:**
 ```bash
 riscv64-unknown-elf-objdump -d sum1ton.o | less
 ```
+<img width="800" alt="09_objdump_Main_O1" src="https://github.com/user-attachments/assets/caf6984e-d40a-4393-8cb2-636b868691f2" />
+
 
 **Observations:**
 - -O1 and -Ofast are compiler optimization options.
@@ -182,6 +200,8 @@ spike -d pk sum1ton.o
 | reg 0 sp | Display stack pointer |
 | Enter | Execute the next instruction |
 | q | Exit Spike |
+
+<img width="800" alt="11_spike_debug_Session" src="https://github.com/user-attachments/assets/878146e6-32cb-42f0-a3e4-4050ccbaed28" />
 
 **Observations:**
 - The LUI instruction loaded an immediate value into a register.
@@ -217,6 +237,9 @@ spike pk signedHighest.o
 | Signed 32-bit maximum | 2147483647 |
 | Signed 32-bit minimum | -2147483648 |
 
+<img width="800" alt="14_lab_unsigned_signed_highest (1)" src="https://github.com/user-attachments/assets/d03df1fe-9854-4630-9d7f-37ad49ea20f7" />
+
+
 **Result:**
 
 Successfully verified the signed and unsigned integer ranges. The experiment demonstrated that the data type determines the numerical range.
@@ -232,6 +255,8 @@ Successfully verified the signed and unsigned integer ranges. The experiment dem
 4. Perform the summation using assembly instructions.
 5. Return the result through a0.
 6. Compile both files and execute using Spike.
+   
+<img width="800" alt="18_lab_flowchart" src="https://github.com/user-attachments/assets/cef62a22-d779-498d-a54f-6743f8edd52a" />
 
 **Assembly Instructions:**
 ```asm
@@ -261,6 +286,9 @@ spike pk 1to9_custom.o
 - It was corrected using the valid RISC-V instruction blt.
 - The C program successfully called the assembly function.
 - The assembly function returned the summation result.
+
+  <img width="800" alt="19_lab_load_s_custom_asm" src="https://github.com/user-attachments/assets/0a703fab-deb6-4424-93f8-e02555948724" />
+
 
 **Result:**
 
@@ -317,6 +345,8 @@ The simulation script performs the following operations:
 - After modifying the C program, the next simulation printed: Sum of number from 1 to 3 is 6.
 - The simulation displayed TRAP after program execution.
 - The TRAP message indicated that the program reached its termination instruction.
+<img width="800" alt="20_lab_picorv32_rv32im_sim" src="https://github.com/user-attachments/assets/2255746a-712f-4d97-96e7-e85bfdff0589" />
+
 
 **Result:**
 
