@@ -102,18 +102,19 @@ Source code:
    endmodule
 ```
 
-# 5. Signal Widths
+## 5. Signal Widths
 
 The signal widths are selected to accommodate the maximum possible values of the operands and intermediate arithmetic results.
 
-Signal| Maximum Value| Bits Required
-A| 99| 7
-B| 9| 4
-C| 99| 7
-D| 45| 6
-A + B| 108| 7
-A + B + C| 207| 8
-Y| 9315| 14
+| Signal | Maximum Value | Bits Required |
+|:---:|:---:|:---:|
+| A | 99 | 7 |
+| B | 9 | 4 |
+| C | 99 | 7 |
+| D | 45 | 6 |
+| A + B | 108 | 7 |
+| A + B + C | 207 | 8 |
+| Y | 9315 | 14 |
 
 The output width is selected to accommodate the maximum possible result without overflow.
 
@@ -132,20 +133,23 @@ The simulation verifies the following:
 
 Figure 1: Makerchip Code and Simulation
 
-Add your Makerchip code and simulation screenshot here.
+<img width="850" alt="Screenshot 2027-01-01 210232" src="https://github.com/user-attachments/assets/6a67fe09-2b2b-4a77-9626-955b760fbf59" />
+
 
 Figure 2: Waveform
 
-Add your Makerchip waveform screenshot here.
+<img width="850" alt="Screenshot 2027-01-01 210326" src="https://github.com/user-attachments/assets/8a4af17f-4cb8-42cb-bbe4-ba4b2da1ab1f" />
 
-# 7. Waveform Explanation and Data/Valid Propagation
+
+## 7. Waveform Explanation and Data/Valid Propagation
 
 The pipeline consists of three stages.
 
-Pipeline Stage| Arithmetic Operation| Expected Result
-Stage 1| A + B = 10 + 4| 14
-Stage 2| 14 + C = 14 + 59| 73
-Stage 3| 73 × D = 73 × 19| 1387
+| Pipeline Stage | Arithmetic Operation | Expected Result |
+|:---:|:---|:---:|
+| Stage 1 | A + B = 10 + 4 | 14 |
+| Stage 2 | 14 + C = 14 + 59 | 73 |
+| Stage 3 | 73 × D = 73 × 19 | 1387 |
 
 The valid signal is delayed along with the corresponding data through the pipeline.
 
