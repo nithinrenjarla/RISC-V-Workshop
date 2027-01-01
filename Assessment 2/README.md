@@ -69,7 +69,7 @@ The arithmetic operation is divided into three pipeline stages:
 The valid signal is propagated through the pipeline to maintain alignment with the corresponding data.
 
 Source code:
-'''tlv
+```tlv
 \m5_TLV_version 1d: tl-x.org
 \m5
    use(m5-1.0)
@@ -100,28 +100,28 @@ Source code:
    *failed = 1'b0;
 \SV
    endmodule
-'''
+```
 
-## 5. Signal Widths
+# 5. Signal Widths
 
 The signal widths are selected to accommodate the maximum possible values of the operands and intermediate arithmetic results.
 
-Signal| Maximum Value| Bits
+Signal| Maximum Value| Bits Required
 A| 99| 7
 B| 9| 4
 C| 99| 7
 D| 45| 6
-A+B| 108| 7
-A+B+C| 207| 8
+A + B| 108| 7
+A + B + C| 207| 8
 Y| 9315| 14
 
-No overflow occurs for the selected operand ranges.
+The output width is selected to accommodate the maximum possible result without overflow.
 
 # 6. Makerchip Simulation Output
 
 The TL-Verilog design is developed and simulated using the Makerchip platform.
 
-The simulation verifies:
+The simulation verifies the following:
 
 - Correct input operand values.
 - Arithmetic operation in each pipeline stage.
@@ -132,7 +132,7 @@ The simulation verifies:
 
 Figure 1: Makerchip Code and Simulation
 
-Add your Makerchip simulation screenshot here.
+Add your Makerchip code and simulation screenshot here.
 
 Figure 2: Waveform
 
@@ -151,64 +151,92 @@ The valid signal is delayed along with the corresponding data through the pipeli
 
 Since the selected valid-control condition accepts input every cycle, new input data can enter the pipeline on each active cycle.
 
-After the pipeline is filled, one valid output can be generated per cycle.
+After the pipeline is filled, one valid output can be generated per cycle, provided the data and valid signals are correctly aligned.
 
-The waveform should be checked to confirm that the intermediate results and final output are correct and that the valid signal is aligned with the output.
+The waveform is examined to verify the intermediate results, final output, and valid-signal propagation.
 
 # 8. Justification of Pipeline Partitioning
 
 The arithmetic expression contains addition operations followed by multiplication.
 
-The computation is divided into three stages:
+The computation is divided into three pipeline stages.
 
-Stage 1:
+Stage 1: Addition of A and B
 
-[
-P_1=A+B=10+4=14
-]
+$$
+P_1 = A+B
+$$
 
-Stage 2:
+$$
+P_1 = 10+4 = 14
+$$
 
-[
-P_2=P_1+C=14+59=73
-]
+Stage 2: Addition of C
 
-Stage 3:
+$$
+P_2 = P_1+C
+$$
 
-[
-Y=P_2\times D=73\times19=1387
-]
+$$
+P_2 = 14+59 = 73
+$$
 
-This partitioning follows the required three-stage pipeline depth and separates the arithmetic operations across pipeline stages.
+Stage 3: Multiplication by D
 
-The intermediate results are transferred between stages, while the valid signal is propagated to maintain correct data alignment.
+$$
+Y = P_2 \times D
+$$
+
+$$
+Y = 73 \times 19 = 1387
+$$
+
+The partitioning follows the required three-stage pipeline depth and separates the arithmetic operations into sequential stages.
+
+The intermediate results are transferred between pipeline stages, while the valid signal is propagated to maintain correct data alignment.
 
 # 9. Learning Outcomes
 
+Through this assessment, the following concepts were learned:
+
 - Understood student-ID-based arithmetic configuration.
-- Learned TL-Verilog pipeline implementation.
+- Learned TL-Verilog syntax and pipeline implementation.
 - Understood three-stage pipelining.
 - Implemented arithmetic operations using pipeline stages.
 - Learned valid-control signal propagation.
-- Understood signal-width selection.
+- Understood intermediate data transfer between pipeline stages.
+- Learned signal-width selection.
 - Simulated and analyzed the design using Makerchip.
+- Understood waveform analysis and output verification.
 
 # 10. Conclusion
 
-The assessment demonstrates the implementation of a student-ID-based pipelined arithmetic circuit using TL-Verilog.
+This assessment demonstrates the implementation of a student-ID-based pipelined arithmetic circuit using TL-Verilog.
 
-The assigned operation is:
+The assigned arithmetic operation is:
 
-[
-Y=(A+B+C)\times D
-]
+$$
+Y = (A+B+C)\times D
+$$
 
 The design uses three pipeline stages to perform the arithmetic computation.
 
-For the selected operands, the expected output is:
+For the selected operand values:
 
-[
+$$
+Y = (10+4+59)\times19
+$$
+
+$$
+Y = 73\times19
+$$
+
+$$
 \boxed{Y=1387}
-]
+$$
 
-The Makerchip simulation and waveform analysis are used to verify the arithmetic results and correct propagation of data and valid signals through the pipeline.
+The Makerchip simulation and waveform analysis are used to verify the arithmetic results, pipeline operation, and correct propagation of data and valid signals through the pipeline.
+
+---
+
+Tools Used: TL-Verilog, Makerchip, Verilog, GitHub.
