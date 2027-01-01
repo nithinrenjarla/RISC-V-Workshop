@@ -1,6 +1,6 @@
- Assessment 2: Pipelined Arithmetic Using TL-Verilog
+# Assessment 2: Pipelined Arithmetic Using TL-Verilog
 
-1. Student ID and Operands
+## 1. Student ID and Operands
 
 Student Name: Nithin Renjarla
 
@@ -14,13 +14,14 @@ The last five digits are:
 
 "10459"
 
-Parameter| Definition| Value
-A| First two digits| 10
-B| Middle digit| 4
-C| Last two digits| 59
-D| Sum of the five digits| 19
+| Parameter | Definition | Value |
+|---|---|---:|
+| A | First two digits | 10 |
+| B | Middle digit | 4 |
+| C | Last two digits | 59 |
+| D | Sum of five digits | 19 |
 
-2. Design Parameters
+# 2. Design Parameters
 
 The arithmetic operation, pipeline depth and valid-control condition are selected according to the student ID.
 
@@ -31,29 +32,31 @@ Valid control| First digit = 1| Accept input every cycle
 
 Arithmetic Expression
 
-[
-Y=(A+B+C)\times D
-]
+### Arithmetic Expression
 
-3. Expected Result
+$$
+Y = (A+B+C)\times D
+$$
+
+## 3. Expected Result
 
 Substituting the selected operand values:
 
-[
-Y=(10+4+59)\times19
-]
+$$
+Y = (10+4+59)\times19
+$$
 
-[
-Y=73\times19
-]
+$$
+Y = 73\times19
+$$
 
-[
+$$
 \boxed{Y=1387}
-]
+$$
 
 Therefore, the expected output is 1387.
 
-4. TL-Verilog Source Code
+# 4. TL-Verilog Source Code
 
 The design is implemented using TL-Verilog in the Makerchip environment.
 
@@ -65,11 +68,41 @@ The arithmetic operation is divided into three pipeline stages:
 
 The valid signal is propagated through the pipeline to maintain alignment with the corresponding data.
 
-Source code location:
+Source code:
+*\
+\m5_TLV_version 1d: tl-x.org
+\m5
+   use(m5-1.0)
+\SV
+   m5_makerchip_module
+\TLV
 
-"source_code/assessment_2.tlv"
+   |calc
+      @1
+         $reset = *reset;
+         $valid = !$reset;          // accept input every cycle after reset
+         ?$valid
+            $aa[6:0] = 7'd10;       // A
+            $bb[3:0] = 4'd4;        // B
+            $cc[6:0] = 7'd59;       // C
+            $dd[5:0] = 6'd19;       // D
+            $ab[6:0] = $aa + {3'b0, $bb};
+      @2
+         ?$valid
+            $abc[7:0] = {1'b0, $ab} + {1'b0, $cc};
+      @3
+         ?$valid
+            $yy[13:0] = {6'b0, $abc} * {8'b0, $dd};
+         $valid_out = $valid;
+         $out[13:0] = $valid_out ? $yy : 14'd0;
 
-5. Signal Widths
+   *passed = *cyc_cnt > 20;
+   *failed = 1'b0;
+\SV
+   endmodule
+\*
+
+## 5. Signal Widths
 
 The signal widths are selected to accommodate the maximum possible values of the operands and intermediate arithmetic results.
 
