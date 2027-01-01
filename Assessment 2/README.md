@@ -69,7 +69,7 @@ The arithmetic operation is divided into three pipeline stages:
 The valid signal is propagated through the pipeline to maintain alignment with the corresponding data.
 
 Source code:
-*\
+'''tlv
 \m5_TLV_version 1d: tl-x.org
 \m5
    use(m5-1.0)
@@ -100,7 +100,7 @@ Source code:
    *failed = 1'b0;
 \SV
    endmodule
-\*
+'''
 
 ## 5. Signal Widths
 
@@ -117,7 +117,7 @@ Y| 9315| 14
 
 No overflow occurs for the selected operand ranges.
 
-6. Makerchip Simulation Output
+# 6. Makerchip Simulation Output
 
 The TL-Verilog design is developed and simulated using the Makerchip platform.
 
@@ -138,7 +138,7 @@ Figure 2: Waveform
 
 Add your Makerchip waveform screenshot here.
 
-7. Waveform Explanation and Data/Valid Propagation
+# 7. Waveform Explanation and Data/Valid Propagation
 
 The pipeline consists of three stages.
 
@@ -155,7 +155,7 @@ After the pipeline is filled, one valid output can be generated per cycle.
 
 The waveform should be checked to confirm that the intermediate results and final output are correct and that the valid signal is aligned with the output.
 
-8. Justification of Pipeline Partitioning
+# 8. Justification of Pipeline Partitioning
 
 The arithmetic expression contains addition operations followed by multiplication.
 
@@ -183,7 +183,7 @@ This partitioning follows the required three-stage pipeline depth and separates 
 
 The intermediate results are transferred between stages, while the valid signal is propagated to maintain correct data alignment.
 
-9. Learning Outcomes
+# 9. Learning Outcomes
 
 - Understood student-ID-based arithmetic configuration.
 - Learned TL-Verilog pipeline implementation.
@@ -193,7 +193,7 @@ The intermediate results are transferred between stages, while the valid signal 
 - Understood signal-width selection.
 - Simulated and analyzed the design using Makerchip.
 
-10. Conclusion
+# 10. Conclusion
 
 The assessment demonstrates the implementation of a student-ID-based pipelined arithmetic circuit using TL-Verilog.
 
